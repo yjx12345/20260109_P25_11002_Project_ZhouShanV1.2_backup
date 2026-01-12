@@ -1,0 +1,160 @@
+# ==========================
+# 1. Python 标准忽略项 (Python Standard)
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================
+# 2. 虚拟环境 (Virtual Environments)
+# ==========================
+venv/
+env/
+.env
+.venv
+env.bak/
+venv.bak/
+
+# ==========================
+# 3. 运行日志与调试 (Logs & Debug)
+# ==========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# ==========================
+# 4. 系统与 IDE 文件 (System & IDE)
+# ==========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==========================
+# 5. 核心：大文件与模型权重 (Large Files & Models)
+# ==========================
+# GitHub 限制单文件 100MB
+models/
+weights/
+checkpoints/
+
+# 深度学习模型通用后缀
+*.pt
+*.pth
+*.pth.tar
+*.onnx
+*.weights
+*.tflite
+*.pb
+*.engine
+*.mlmodel
+
+# YOLO / Ultralytics 特定
+*.cache
+yolov8*.pt
+runs/
+ultralytics/runs/
+# 如果 ultralytics 是作为一个拷贝的库存在，且暂未重构，至少忽略其内部缓存
+ultralytics/**/__pycache__/
+
+# ==========================
+# 6. 核心：媒体与数据集 (Media & Datasets)
+# ==========================
+# 忽略所有数据集目录
+datasets/
+test_images/
+temp_inference/
+
+# 忽略常见媒体格式 (防止误传测试视频/图片)
+*.flv
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.gif
+*.tiff
+
+# EfficientSAM 特定的输出和测试图
+EfficientSAM/weights/
+EfficientSAM/torchscripted_model/
+EfficientSAM/output_masks_*/
+EfficientSAM/figs/
+EfficientSAM/notebooks/*.ipynb  # 笔记本通常包含大图，建议忽略或清空输出后提交
+
+# ==========================
+# 7. 核心：Bloatware (臃肿的前端/无关代码)
+# ==========================
+# 这是一个完整的前端项目，不需要包含在后端仓库中
+crack/swagger-ui-master/
+
+# crack 包内的临时文件
+crack/utils/checkpoints/
+
+# ==========================
+# 8. 必须保留的文件 (Exceptions)
+# ==========================
+# 字体文件虽然是二进制，但通常较小且必须，强制保留
+simhei.ttf
+cleanup.py
+
+
+
+# 如果有特定的示例图片必须在 README 中展示，可以显式添加：
+# !assets/readme_demo.png
+
+
+# ... (保留你原有的内容) ...
+
+# ==========================
+# 9. 特定文件夹仅保留目录结构 (Placeholder Folders)
+# ==========================
+# 1. 忽略这些文件夹下的所有内容
+crack/*
+crack_utils/*
+EfficientSAM/*
+ultralytics/*
+
+# 2. 例外规则：强制保留 .gitkeep 文件
+# (Git 无法追踪空文件夹，必须有一个文件占位才能提交文件夹)
+!crack/.gitkeep
+!crack_utils/.gitkeep
+!EfficientSAM/.gitkeep
+!ultralytics/.gitkeep
